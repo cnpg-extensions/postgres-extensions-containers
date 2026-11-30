@@ -34,30 +34,26 @@ See the [CNPG requirements](https://cloudnative-pg.io/docs/1.30/imagevolume_exte
 
 ## Quick start
 
-### 1. Set up extension-update email alerts first
+### 1. Set up extension-update alerts first
 
-**Configure email alerts and test delivery before installing the catalog.** With
+**Set up email alerts or your preferred notification channel before installing the catalog.** With
 [CNPG metrics scraped by Prometheus](https://cloudnative-pg.io/docs/1.30/monitoring/),
-use:
+send an alert when this query returns a value above zero for an extension:
 
 ```promql
-max by (namespace, cluster, datname, extname, installed_version, default_version) (
-  cnpg_pg_extensions_update_available
-) == 1
+max by (namespace, job, datname, extname) (cnpg_pg_extensions_update_available)
 ```
 
-- **Grafana email alert:** alert on values above zero and route to an
-  [email contact point](https://grafana.com/docs/grafana/latest/alerting/configure-notifications/manage-contact-points/integrations/configure-email/). Self-hosted Grafana needs SMTP configured.
-- **Prometheus + Alertmanager email:** use the query as the alert rule's `expr`
-  and route to an [email receiver](https://prometheus.io/docs/alerting/latest/configuration/#email_config).
-- **Grafana dashboard:** use an instant table showing cluster, database,
-  extension, installed version and default version; pair it with email alerts.
+With one PodMonitor per CNPG cluster, the default `job` label identifies each
+cluster by the PodMonitor’s namespace and name (`<namespace>/<name>`). If your
+metrics have a label for the CNPG cluster name, you can use it in place of `job`.
 
 Image updates supply binaries and scripts but can leave SQL upgrades pending.
 When alerted, review the extension's upgrade instructions and path, then set the
 target `version` in `Database.spec.extensions` or run `ALTER EXTENSION ... UPDATE`
-in each affected SQL-managed database. Verify the installed version and that the
-alert clears. See [CNPG extension management](https://cloudnative-pg.io/docs/1.30/declarative_database_management/#managing-extensions-in-a-database).
+in each affected SQL-managed database. Verify the installed version. To verify firing and recovery, confirm
+the alert fires for a real version mismatch and clears after the database
+extension upgrade. See [CNPG extension management](https://cloudnative-pg.io/docs/1.30/declarative_database_management/#managing-extensions-in-a-database).
 
 ### 2. Set up the catalog maintenance CronJob
 
