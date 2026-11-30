@@ -1,100 +1,936 @@
-# SBOM reports - pg-parquet 0.5.1, PostgreSQL 18, Bookworm, linux/amd64
-# Captured 2026-11-09 using Grype 0.120.1 and released Grant 0.6.8,
-# the workflow tool versions in use at capture time.
+# SBOM reports - pg-parquet 0.6.2, PostgreSQL 19, Trixie, linux/amd64
+# Captured 2026-11-30 UTC from the published image's attached SPDX.
+# Catalog: https://github.com/cnpg-extensions/artifacts/blob/365adee3b7b0af934eed7fe8d4bf5a9b91eb5285/image-catalogs-extensions/catalog-minimal-trixie.yaml
+# linux/amd64 manifest: sha256:66595867a4181f306feae1b5e60ab83568baa87ec65104aa795f282bb8a62587
+# Docker Buildx 0.39.1, jq 1.8.1, sha256sum (uutils) 0.10.0
+# SPDX generator: Syft 1.57.1. Scanners: Grype 0.122.1 and Grant 0.8.0.
+# Grype database schema v6.1.10, built 2026-11-30T06:29:54Z.
 #
-# Published Syft-based PGRX testing image, built 2026-10-25T05:49:28Z.
-# Build source: https://github.com/ardentperf-labs/postgres-extensions-containers/commit/2892e38067195dbd584d27a9bf5ca19ef8e9de64
-# Image: ghcr.io/ardentperf-labs/pg-parquet-testing@sha256:373603b86559ba637c9722f55a994465cac27e67b2e5e7aabd928d74506ee9a1
-# AMD64 manifest: sha256:2e62a68a994cecd98afaec3d6093b6b1f24863b2667329ebeb64a4d96008e7e1
-# Generator: ghcr.io/cnpg-extensions/cnpg-sbom-generator@sha256:b68c8b1f2433bc6fd4cae7c9d6e9a44bf80a2f421bf7e62a44c164e862a387e8
-# SBOM created 2026-10-25T06:01:14Z by Syft 1.55.0 with cnpg-pgrx-hook-v1.
-# These are actual reports from the unmodified attached SPDX document, not a
-# fresh build of the current branch. They replace the ScanCode-era transcript.
-#
-# Grype database: v6.1.10, built 2026-11-08T06:19:57Z.
-# Findings and risk scores are a dated snapshot, not proof of exploitability.
-# The Grype filter shows High/Critical findings except those marked wont-fix.
-# Grant lists all package licenses; counts overlap for multi-license packages.
-#
-# Commands ran with stdout redirected (no terminal progress UI). ANSI color and
-# hyperlink escapes and trailing whitespace were removed from the captured
-# output; report rows were otherwise preserved. jq and Docker Buildx are also
-# needed for the extraction and inspection commands below.
-# Image verification instructions: pgrx/README.md, "Verify images".
+# The PGRX extension includes Rust crates. The aws-lc-sys package detail
+# illustrates the multiple license choices in its SPDX declaration.
+# Guide: https://cnpg-extensions.github.io/security/
+# Guide revision: 76e5ee138712b40977121b1e0ec9c52f465c6621
+# Docker 29.10.0; OSV-Scanner 2.7.1 (osv-scalibr 0.5.3).
+# Grype and OSV scan the same SPDX with the guide's default severity and state settings.
+# OSV scanned 280 of 281 SPDX packages. Its diagnostic below identifies
+# pg_parquet itself as missing a package identifier usable by the scanner.
+# Captured stdout with terminal escapes and trailing whitespace removed.
 
-$ IMAGE=ghcr.io/ardentperf-labs/pg-parquet-testing@sha256:373603b86559ba637c9722f55a994465cac27e67b2e5e7aabd928d74506ee9a1
-$ docker buildx imagetools inspect "$IMAGE" --format '{{ json (index .SBOM "linux/amd64").SPDX }}' > pg-parquet.spdx.json
+$ IMAGE='ghcr.io/cnpg-extensions/pg-parquet:0.6.2-202611252211-19-trixie@sha256:509a18853f1fc233fbbc434386654b1697364c118bea3dd199482be65fc08360'
 
-$ sha256sum pg-parquet.spdx.json
-10755b3b43320d586adfeff3a4bb52fba86200fa5c6ae60121f8c98f9bb9a8f3  pg-parquet.spdx.json
+$ docker buildx imagetools inspect "${IMAGE%@*}" --raw | sha256sum
+509a18853f1fc233fbbc434386654b1697364c118bea3dd199482be65fc08360  -
 
-$ jq '{packages: (.packages | length), files: (.files | length)}' pg-parquet.spdx.json
+$ docker buildx imagetools inspect "$IMAGE" \
+  --format '{{ json (index .SBOM "linux/amd64").SPDX }}' \
+  > image.spdx.json
 
+$ jq -r '.packages[] | [.name, .versionInfo] | @tsv' image.spdx.json
+fnv	1.0.7
+itertools	0.15.0
+zstd-sys	2.1.3+zstd.1.5.7
+tower-layer	0.3.3
+tracing-core	0.1.36
+rand	0.7.3
+serde_json	1.0.154
+serde_core	1.0.229
+crossbeam-utils	0.8.23
+utf_types	1.0.0
+walkdir	2.5.0
+unicode-ident	1.0.27
+quote	1.0.47
+infer	0.2.3
+atomic-waker	1.1.2
+http-body	1.1.0
+aws-sdk-sts	1.128.0
+lexical-util	1.0.7
+const-random	0.1.18
+iana-time-zone	0.1.65
+futures-util	0.3.34
+tracing	0.1.44
+syn	2.0.119
+glob	0.3.4
+libc	0.2.191
+icu_properties	2.4.0
+writeable	0.6.4
+tower-http	0.6.11
+url	2.5.9
+serde_urlencoded	0.7.1
+geo-types	0.7.20
+http-types	2.12.0
+getrandom	0.3.4
+equivalent	1.0.3
+crc32fast	1.5.5
+openssl-probe	0.2.2
+nix	0.31.4
+base64	0.22.1
+bitvec	1.1.1
+event-listener-strategy	0.5.4
+home	0.5.12
+rust-ini	0.21.3
+simdutf8	0.1.5
+arrow	60.1.0
+rand_core	0.5.1
+rand	0.10.4
+hashbrown	0.15.5
+arrow-row	60.1.0
+generic-array	0.14.7
+aws-smithy-query	0.64.0
+lexical-write-integer	1.0.6
+hybrid-array	0.4.15
+unescape	0.1.0
+chrono	0.4.45
+azure_core	0.21.0
+aws-credential-types	1.3.1
+aws-smithy-async	1.3.1
+twox-hash	2.1.5
+aws-lc-rs	1.19.0
+dyn-clone	1.0.20
+zlib-rs	0.6.8
+thiserror	2.0.21
+subtle	2.6.1
+pin-project-lite	0.2.18
+futures	0.3.34
+num-bigint	0.5.1
+fastrand	1.9.0
+hex	0.4.3
+aws-smithy-http	0.64.3
+aws-smithy-schema	1.2.0
+brotli	9.1.3
+cmov	0.5.4
+snap	1.1.2
+yoke	0.8.4
+dlv-list	0.5.2
+powerfmt	0.2.1
+wkb	0.9.3
+byteorder	1.5.0
+once_cell	1.21.4
+idna	1.1.0
+ryu	1.0.23
+futures-io	0.3.34
+zeroize	1.9.2
+either	1.19.0
+zerofrom	0.1.8
+RustyXML	0.3.0
+regex-automata	0.4.19
+icu_properties_data	2.4.0
+futures-channel	0.3.34
+getrandom	0.4.3
+concurrent-queue	2.5.0
+md-5	0.11.0
+stable_deref_trait	1.2.1
+hyper-rustls	0.27.10
+parking_lot_core	0.9.12
+rand_chacha	0.3.1
+arrow-ipc	60.1.0
+arrow-string	60.1.0
+getrandom	0.1.16
+arrow-data	60.1.0
+flatbuffers	25.12.19
+serde_cbor	0.11.2
+time-core	0.1.9
+xmlparser	0.13.6
+smallvec	1.16.6
+tap	1.0.1
+rustls-platform-verifier	0.7.1
+half	2.7.1
+ahash	0.8.12
+aws-smithy-xml	0.64.1
+untrusted	0.9.0
+num-complex	0.4.6
+http	1.5.0
+futures-executor	0.3.34
+typenum	1.20.1
+tokio-rustls	0.26.6
+bytes-utils	0.1.4
+arrow-array	60.1.0
+pgrx	0.19.3
+rand_core	0.6.4
+time	0.3.55
+indenter	0.3.4
+getrandom	0.2.17
+sha2	0.11.1
+mio	1.2.5
+rand_chacha	0.2.2
+aws-smithy-http-client	1.5.3
+icu_locale_core	2.4.0
+http-body-util	0.1.5
+pin-project	1.2.0
+half	1.8.3
+async-channel	1.9.0
+aws-smithy-observability	0.3.1
+base64	0.13.1
+zerocopy	0.8.63
+futures-task	0.3.34
+idna_adapter	1.2.2
+libm	0.2.16
+aws-types	1.7.0
+chacha20	0.10.2
+crc-fast	1.10.0
+ppv-lite86	0.2.21
+const-oid	0.10.3
+potential_utf	0.1.6
+slab	0.4.12
+aho-corasick	1.1.5
+percent-encoding	2.3.2
+regex-lite	0.1.9
+arrow-cast	60.1.0
+num_enum	0.7.6
+hashbrown	0.17.1
+aws-smithy-types	1.9.4
+arrow-arith	60.1.0
+geo-traits	0.3.0
+memchr	2.8.3
+rand	0.8.8
+fixedbitset	0.5.9
+aws-config	1.13.3
+arrow-cmp	60.1.0
+base64	0.23.1
+ipnet	2.12.2
+indexmap	2.14.2
+rustls-pki-types	1.16.0
+thiserror	1.0.69
+form_urlencoded	1.2.3
+icu_normalizer	2.4.0
+aws-sigv4	1.6.6
+object_store	0.14.2
+bitflags	2.13.2
+rustls-native-certs	0.8.5
+atoi	3.1.1
+aws-lc-sys	0.47.0
+zerovec	0.11.9
+zerotrie	0.2.5
+icu_collections	2.4.0
+itoa	1.0.19
+pg_parquet	0.6.2
+lexical-write-float	1.0.6
+deranged	0.5.9
+tinystr	0.8.5
+waker-fn	1.2.0
+pgrx-pg-sys	0.19.3
+arc-swap	1.9.5
+block-buffer	0.12.1
+regex	1.13.2
+spin	0.10.1
+wyz	0.5.1
+aws-smithy-runtime	1.16.4
+serde_qs	0.8.5
+petgraph	0.8.3
+lexical-core	1.0.6
+radium	0.7.0
+arrow-buffer	60.1.0
+humantime	2.4.0
+num-conv	0.2.2
+quick-xml	0.31.0
+arrow-ord	60.1.0
+azure_storage	0.21.0
+hyper	1.12.0
+tower	0.5.3
+pgrx-sql-entity-graph	0.19.3
+zmij	1.0.23
+cpufeatures	0.3.1
+arrow-schema	60.1.0
+enum-map	2.7.3
+hmac	0.13.0
+parquet-geospatial	60.1.0
+event-listener	5.4.2
+digest	0.10.7
+regex-syntax	0.8.12
+alloc-stdlib	0.3.0
+proc-macro2	1.0.107
+scopeguard	1.2.0
+lexical-parse-float	1.0.6
+cfg-if	1.0.5
+urlencoding	2.1.3
+parking_lot	0.12.5
+tower-service	0.3.3
+httparse	1.10.1
+rustls-webpki	0.103.17
+vsimd	0.8.0
+aws-smithy-json	0.65.1
+utf8_iter	1.1.0
+crypto-common	0.1.7
+log	0.4.35
+outref	0.5.2
+rustls	0.23.46
+hyper-util	0.1.21
+num-traits	0.2.19
+crypto-common	0.2.2
+icu_provider	2.4.0
+try-lock	0.2.5
+tokio	1.54.1
+h2	0.4.20
+funty	2.0.0
+same-file	1.0.6
+anyhow	1.0.104
+socket2	0.6.5
+seahash	4.1.0
+ctutils	0.4.8
+parquet	60.1.0
+futures-sink	0.3.34
+ordered-multimap	0.7.3
+parking	2.2.1
+base64-simd	0.8.0
+brotli-decompressor	6.3.2
+aws-smithy-runtime-api	1.22.0
+event-listener	2.5.3
+hashbrown	0.14.5
+uuid	1.29.3
+zstd	0.14.4
+litemap	0.8.3
+lexical-parse-integer	1.0.6
+flate2	1.1.11
+digest	0.11.3
+alloc-no-stdlib	3.0.0
+cee-scape	0.2.0
+tokio-util	0.7.20
+icu_normalizer_data	2.4.0
+futures-lite	1.13.0
+serde	1.0.229
+quick-xml	0.41.0
+fastrand	2.5.0
+sync_wrapper	1.0.2
+unicode-segmentation	1.13.3
+rand_core	0.10.1
+futures-core	0.3.34
+convert_case	0.11.0
+bytes	1.12.2
+lz4_flex	0.14.2
+arrow-select	60.1.0
+num-integer	0.1.47
+eyre	0.6.14
+aws-runtime	1.10.4
+lock_api	0.4.14
+reqwest	0.13.5
+want	0.3.2
+foldhash	0.1.5
+zstd-safe	8.3.0
+async-lock	3.5.0
+base-files	13.8+deb13u8
+
+$ sha256sum image.spdx.json
+20287505506622289492b956d0dd449b9cb71cea499a01efb4eb9a6406425341  image.spdx.json
+
+$ jq -r '.packages[] |
+  [.name, .versionInfo, .licenseDeclared, .licenseConcluded] |
+  @tsv' image.spdx.json
+fnv	1.0.7	Apache-2.0  OR  MIT	NOASSERTION
+itertools	0.15.0	MIT OR Apache-2.0	NOASSERTION
+zstd-sys	2.1.3+zstd.1.5.7	BSD-3-Clause AND BSD-2-Clause	NOASSERTION
+tower-layer	0.3.3	MIT	NOASSERTION
+tracing-core	0.1.36	MIT	NOASSERTION
+rand	0.7.3	MIT OR Apache-2.0	NOASSERTION
+serde_json	1.0.154	MIT OR Apache-2.0	NOASSERTION
+serde_core	1.0.229	MIT OR Apache-2.0	NOASSERTION
+crossbeam-utils	0.8.23	MIT OR Apache-2.0	NOASSERTION
+utf_types	1.0.0	Apache-2.0 OR MIT	NOASSERTION
+walkdir	2.5.0	Unlicense OR MIT	NOASSERTION
+unicode-ident	1.0.27	(MIT OR Apache-2.0) AND Unicode-3.0	NOASSERTION
+quote	1.0.47	MIT OR Apache-2.0	NOASSERTION
+infer	0.2.3	MIT	NOASSERTION
+atomic-waker	1.1.2	Apache-2.0 OR MIT	NOASSERTION
+http-body	1.1.0	MIT	NOASSERTION
+aws-sdk-sts	1.128.0	Apache-2.0	NOASSERTION
+lexical-util	1.0.7	MIT OR Apache-2.0	NOASSERTION
+const-random	0.1.18	MIT OR Apache-2.0	NOASSERTION
+iana-time-zone	0.1.65	MIT OR Apache-2.0	NOASSERTION
+futures-util	0.3.34	MIT OR Apache-2.0	NOASSERTION
+tracing	0.1.44	MIT	NOASSERTION
+syn	2.0.119	MIT OR Apache-2.0	NOASSERTION
+glob	0.3.4	MIT OR Apache-2.0	NOASSERTION
+libc	0.2.191	MIT OR Apache-2.0	NOASSERTION
+icu_properties	2.4.0	Unicode-3.0	NOASSERTION
+writeable	0.6.4	Unicode-3.0	NOASSERTION
+tower-http	0.6.11	MIT	NOASSERTION
+url	2.5.9	MIT OR Apache-2.0	NOASSERTION
+serde_urlencoded	0.7.1	MIT OR Apache-2.0	NOASSERTION
+geo-types	0.7.20	MIT OR Apache-2.0	NOASSERTION
+http-types	2.12.0	MIT OR Apache-2.0	NOASSERTION
+getrandom	0.3.4	MIT OR Apache-2.0	NOASSERTION
+equivalent	1.0.3	Apache-2.0 OR MIT	NOASSERTION
+crc32fast	1.5.5	MIT OR Apache-2.0	NOASSERTION
+openssl-probe	0.2.2	MIT OR Apache-2.0	NOASSERTION
+nix	0.31.4	MIT	NOASSERTION
+base64	0.22.1	MIT OR Apache-2.0	NOASSERTION
+bitvec	1.1.1	MIT	NOASSERTION
+event-listener-strategy	0.5.4	Apache-2.0 OR MIT	NOASSERTION
+home	0.5.12	MIT OR Apache-2.0	NOASSERTION
+rust-ini	0.21.3	MIT	NOASSERTION
+simdutf8	0.1.5	MIT OR Apache-2.0	NOASSERTION
+arrow	60.1.0	Apache-2.0	NOASSERTION
+rand_core	0.5.1	MIT OR Apache-2.0	NOASSERTION
+rand	0.10.4	MIT OR Apache-2.0	NOASSERTION
+hashbrown	0.15.5	MIT OR Apache-2.0	NOASSERTION
+arrow-row	60.1.0	Apache-2.0	NOASSERTION
+generic-array	0.14.7	MIT	NOASSERTION
+aws-smithy-query	0.64.0	Apache-2.0	NOASSERTION
+lexical-write-integer	1.0.6	MIT OR Apache-2.0	NOASSERTION
+hybrid-array	0.4.15	MIT OR Apache-2.0	NOASSERTION
+unescape	0.1.0	MIT	NOASSERTION
+chrono	0.4.45	MIT OR Apache-2.0	NOASSERTION
+azure_core	0.21.0	MIT	NOASSERTION
+aws-credential-types	1.3.1	Apache-2.0	NOASSERTION
+aws-smithy-async	1.3.1	Apache-2.0	NOASSERTION
+twox-hash	2.1.5	MIT	NOASSERTION
+aws-lc-rs	1.19.0	ISC AND (Apache-2.0 OR ISC)	NOASSERTION
+dyn-clone	1.0.20	MIT OR Apache-2.0	NOASSERTION
+zlib-rs	0.6.8	Zlib	NOASSERTION
+thiserror	2.0.21	MIT OR Apache-2.0	NOASSERTION
+subtle	2.6.1	BSD-3-Clause	NOASSERTION
+pin-project-lite	0.2.18	Apache-2.0 OR MIT	NOASSERTION
+futures	0.3.34	MIT OR Apache-2.0	NOASSERTION
+num-bigint	0.5.1	MIT OR Apache-2.0	NOASSERTION
+fastrand	1.9.0	Apache-2.0 OR MIT	NOASSERTION
+hex	0.4.3	MIT OR Apache-2.0	NOASSERTION
+aws-smithy-http	0.64.3	Apache-2.0	NOASSERTION
+aws-smithy-schema	1.2.0	Apache-2.0	NOASSERTION
+brotli	9.1.3	BSD-3-Clause AND MIT	NOASSERTION
+cmov	0.5.4	Apache-2.0 OR MIT	NOASSERTION
+snap	1.1.2	BSD-3-Clause	NOASSERTION
+yoke	0.8.4	Unicode-3.0	NOASSERTION
+dlv-list	0.5.2	MIT OR Apache-2.0	NOASSERTION
+powerfmt	0.2.1	MIT OR Apache-2.0	NOASSERTION
+wkb	0.9.3	MIT OR Apache-2.0	NOASSERTION
+byteorder	1.5.0	Unlicense OR MIT	NOASSERTION
+once_cell	1.21.4	MIT OR Apache-2.0	NOASSERTION
+idna	1.1.0	MIT OR Apache-2.0	NOASSERTION
+ryu	1.0.23	Apache-2.0 OR BSL-1.0	NOASSERTION
+futures-io	0.3.34	MIT OR Apache-2.0	NOASSERTION
+zeroize	1.9.2	Apache-2.0 OR MIT	NOASSERTION
+either	1.19.0	MIT OR Apache-2.0	NOASSERTION
+zerofrom	0.1.8	Unicode-3.0	NOASSERTION
+RustyXML	0.3.0	MIT OR Apache-2.0	NOASSERTION
+regex-automata	0.4.19	MIT OR Apache-2.0	NOASSERTION
+icu_properties_data	2.4.0	Unicode-3.0	NOASSERTION
+futures-channel	0.3.34	MIT OR Apache-2.0	NOASSERTION
+getrandom	0.4.3	MIT OR Apache-2.0	NOASSERTION
+concurrent-queue	2.5.0	Apache-2.0 OR MIT	NOASSERTION
+md-5	0.11.0	MIT OR Apache-2.0	NOASSERTION
+stable_deref_trait	1.2.1	MIT OR Apache-2.0	NOASSERTION
+hyper-rustls	0.27.10	Apache-2.0 OR ISC OR MIT	NOASSERTION
+parking_lot_core	0.9.12	MIT OR Apache-2.0	NOASSERTION
+rand_chacha	0.3.1	MIT OR Apache-2.0	NOASSERTION
+arrow-ipc	60.1.0	Apache-2.0	NOASSERTION
+arrow-string	60.1.0	Apache-2.0	NOASSERTION
+getrandom	0.1.16	MIT OR Apache-2.0	NOASSERTION
+arrow-data	60.1.0	Apache-2.0	NOASSERTION
+flatbuffers	25.12.19	Apache-2.0	NOASSERTION
+serde_cbor	0.11.2	MIT OR Apache-2.0	NOASSERTION
+time-core	0.1.9	MIT OR Apache-2.0	NOASSERTION
+xmlparser	0.13.6	MIT OR Apache-2.0	NOASSERTION
+smallvec	1.16.6	MIT OR Apache-2.0	NOASSERTION
+tap	1.0.1	MIT	NOASSERTION
+rustls-platform-verifier	0.7.1	MIT OR Apache-2.0	NOASSERTION
+half	2.7.1	MIT OR Apache-2.0	NOASSERTION
+ahash	0.8.12	MIT OR Apache-2.0	NOASSERTION
+aws-smithy-xml	0.64.1	Apache-2.0	NOASSERTION
+untrusted	0.9.0	ISC	NOASSERTION
+num-complex	0.4.6	MIT OR Apache-2.0	NOASSERTION
+http	1.5.0	MIT OR Apache-2.0	NOASSERTION
+futures-executor	0.3.34	MIT OR Apache-2.0	NOASSERTION
+typenum	1.20.1	MIT OR Apache-2.0	NOASSERTION
+tokio-rustls	0.26.6	MIT OR Apache-2.0	NOASSERTION
+bytes-utils	0.1.4	Apache-2.0 OR MIT	NOASSERTION
+arrow-array	60.1.0	Apache-2.0 AND MIT	NOASSERTION
+pgrx	0.19.3	MIT	NOASSERTION
+rand_core	0.6.4	MIT OR Apache-2.0	NOASSERTION
+time	0.3.55	MIT OR Apache-2.0	NOASSERTION
+indenter	0.3.4	MIT OR Apache-2.0	NOASSERTION
+getrandom	0.2.17	MIT OR Apache-2.0	NOASSERTION
+sha2	0.11.1	MIT OR Apache-2.0	NOASSERTION
+mio	1.2.5	MIT	NOASSERTION
+rand_chacha	0.2.2	MIT OR Apache-2.0	NOASSERTION
+aws-smithy-http-client	1.5.3	Apache-2.0	NOASSERTION
+icu_locale_core	2.4.0	Unicode-3.0	NOASSERTION
+http-body-util	0.1.5	MIT	NOASSERTION
+pin-project	1.2.0	Apache-2.0 OR MIT	NOASSERTION
+half	1.8.3	MIT OR Apache-2.0	NOASSERTION
+async-channel	1.9.0	Apache-2.0 OR MIT	NOASSERTION
+aws-smithy-observability	0.3.1	Apache-2.0	NOASSERTION
+base64	0.13.1	MIT OR Apache-2.0	NOASSERTION
+zerocopy	0.8.63	BSD-2-Clause OR Apache-2.0 OR MIT	NOASSERTION
+futures-task	0.3.34	MIT OR Apache-2.0	NOASSERTION
+idna_adapter	1.2.2	Apache-2.0 OR MIT	NOASSERTION
+libm	0.2.16	MIT	NOASSERTION
+aws-types	1.7.0	Apache-2.0	NOASSERTION
+chacha20	0.10.2	MIT OR Apache-2.0	NOASSERTION
+crc-fast	1.10.0	MIT OR Apache-2.0	NOASSERTION
+ppv-lite86	0.2.21	MIT OR Apache-2.0	NOASSERTION
+const-oid	0.10.3	Apache-2.0 OR MIT	NOASSERTION
+potential_utf	0.1.6	Unicode-3.0	NOASSERTION
+slab	0.4.12	MIT	NOASSERTION
+aho-corasick	1.1.5	Unlicense OR MIT	NOASSERTION
+percent-encoding	2.3.2	MIT OR Apache-2.0	NOASSERTION
+regex-lite	0.1.9	MIT OR Apache-2.0	NOASSERTION
+arrow-cast	60.1.0	Apache-2.0	NOASSERTION
+num_enum	0.7.6	BSD-3-Clause OR MIT OR Apache-2.0	NOASSERTION
+hashbrown	0.17.1	MIT OR Apache-2.0	NOASSERTION
+aws-smithy-types	1.9.4	Apache-2.0	NOASSERTION
+arrow-arith	60.1.0	Apache-2.0	NOASSERTION
+geo-traits	0.3.0	MIT OR Apache-2.0	NOASSERTION
+memchr	2.8.3	Unlicense OR MIT	NOASSERTION
+rand	0.8.8	MIT OR Apache-2.0	NOASSERTION
+fixedbitset	0.5.9	MIT OR Apache-2.0	NOASSERTION
+aws-config	1.13.3	Apache-2.0	NOASSERTION
+arrow-cmp	60.1.0	Apache-2.0	NOASSERTION
+base64	0.23.1	MIT OR Apache-2.0	NOASSERTION
+ipnet	2.12.2	MIT OR Apache-2.0	NOASSERTION
+indexmap	2.14.2	Apache-2.0 OR MIT	NOASSERTION
+rustls-pki-types	1.16.0	MIT OR Apache-2.0	NOASSERTION
+thiserror	1.0.69	MIT OR Apache-2.0	NOASSERTION
+form_urlencoded	1.2.3	MIT OR Apache-2.0	NOASSERTION
+icu_normalizer	2.4.0	Unicode-3.0	NOASSERTION
+aws-sigv4	1.6.6	Apache-2.0	NOASSERTION
+object_store	0.14.2	MIT OR Apache-2.0	NOASSERTION
+bitflags	2.13.2	MIT OR Apache-2.0	NOASSERTION
+rustls-native-certs	0.8.5	Apache-2.0 OR ISC OR MIT	NOASSERTION
+atoi	3.1.1	MIT	NOASSERTION
+aws-lc-sys	0.47.0	ISC AND (Apache-2.0 OR ISC) AND Apache-2.0 AND MIT AND BSD-3-Clause AND (Apache-2.0 OR ISC OR MIT) AND (Apache-2.0 OR ISC OR MIT-0)	NOASSERTION
+zerovec	0.11.9	Unicode-3.0	NOASSERTION
+zerotrie	0.2.5	Unicode-3.0	NOASSERTION
+icu_collections	2.4.0	Unicode-3.0	NOASSERTION
+itoa	1.0.19	MIT OR Apache-2.0	NOASSERTION
+pg_parquet	0.6.2	PostgreSQL	NOASSERTION
+lexical-write-float	1.0.6	MIT OR Apache-2.0	NOASSERTION
+deranged	0.5.9	MIT OR Apache-2.0	NOASSERTION
+tinystr	0.8.5	Unicode-3.0	NOASSERTION
+waker-fn	1.2.0	Apache-2.0 OR MIT	NOASSERTION
+pgrx-pg-sys	0.19.3	MIT	NOASSERTION
+arc-swap	1.9.5	MIT OR Apache-2.0	NOASSERTION
+block-buffer	0.12.1	MIT OR Apache-2.0	NOASSERTION
+regex	1.13.2	MIT OR Apache-2.0	NOASSERTION
+spin	0.10.1	MIT	NOASSERTION
+wyz	0.5.1	MIT	NOASSERTION
+aws-smithy-runtime	1.16.4	Apache-2.0	NOASSERTION
+serde_qs	0.8.5	MIT OR Apache-2.0	NOASSERTION
+petgraph	0.8.3	MIT OR Apache-2.0	NOASSERTION
+lexical-core	1.0.6	MIT OR Apache-2.0	NOASSERTION
+radium	0.7.0	MIT	NOASSERTION
+arrow-buffer	60.1.0	Apache-2.0	NOASSERTION
+humantime	2.4.0	MIT OR Apache-2.0	NOASSERTION
+num-conv	0.2.2	MIT OR Apache-2.0	NOASSERTION
+quick-xml	0.31.0	MIT	NOASSERTION
+arrow-ord	60.1.0	Apache-2.0	NOASSERTION
+azure_storage	0.21.0	MIT	NOASSERTION
+hyper	1.12.0	MIT	NOASSERTION
+tower	0.5.3	MIT	NOASSERTION
+pgrx-sql-entity-graph	0.19.3	MIT	NOASSERTION
+zmij	1.0.23	MIT	NOASSERTION
+cpufeatures	0.3.1	MIT OR Apache-2.0	NOASSERTION
+arrow-schema	60.1.0	Apache-2.0	NOASSERTION
+enum-map	2.7.3	MIT OR Apache-2.0	NOASSERTION
+hmac	0.13.0	MIT OR Apache-2.0	NOASSERTION
+parquet-geospatial	60.1.0	Apache-2.0	NOASSERTION
+event-listener	5.4.2	Apache-2.0 OR MIT	NOASSERTION
+digest	0.10.7	MIT OR Apache-2.0	NOASSERTION
+regex-syntax	0.8.12	MIT OR Apache-2.0	NOASSERTION
+alloc-stdlib	0.3.0	BSD-3-Clause	NOASSERTION
+proc-macro2	1.0.107	MIT OR Apache-2.0	NOASSERTION
+scopeguard	1.2.0	MIT OR Apache-2.0	NOASSERTION
+lexical-parse-float	1.0.6	MIT OR Apache-2.0	NOASSERTION
+cfg-if	1.0.5	MIT OR Apache-2.0	NOASSERTION
+urlencoding	2.1.3	MIT	NOASSERTION
+parking_lot	0.12.5	MIT OR Apache-2.0	NOASSERTION
+tower-service	0.3.3	MIT	NOASSERTION
+httparse	1.10.1	MIT OR Apache-2.0	NOASSERTION
+rustls-webpki	0.103.17	ISC	NOASSERTION
+vsimd	0.8.0	MIT	NOASSERTION
+aws-smithy-json	0.65.1	Apache-2.0	NOASSERTION
+utf8_iter	1.1.0	Apache-2.0 OR MIT	NOASSERTION
+crypto-common	0.1.7	MIT OR Apache-2.0	NOASSERTION
+log	0.4.35	MIT OR Apache-2.0	NOASSERTION
+outref	0.5.2	MIT	NOASSERTION
+rustls	0.23.46	Apache-2.0 OR ISC OR MIT	NOASSERTION
+hyper-util	0.1.21	MIT	NOASSERTION
+num-traits	0.2.19	MIT OR Apache-2.0	NOASSERTION
+crypto-common	0.2.2	MIT OR Apache-2.0	NOASSERTION
+icu_provider	2.4.0	Unicode-3.0	NOASSERTION
+try-lock	0.2.5	MIT	NOASSERTION
+tokio	1.54.1	MIT	NOASSERTION
+h2	0.4.20	MIT	NOASSERTION
+funty	2.0.0	MIT	NOASSERTION
+same-file	1.0.6	Unlicense OR MIT	NOASSERTION
+anyhow	1.0.104	MIT OR Apache-2.0	NOASSERTION
+socket2	0.6.5	MIT OR Apache-2.0	NOASSERTION
+seahash	4.1.0	MIT	NOASSERTION
+ctutils	0.4.8	Apache-2.0 OR MIT	NOASSERTION
+parquet	60.1.0	Apache-2.0	NOASSERTION
+futures-sink	0.3.34	MIT OR Apache-2.0	NOASSERTION
+ordered-multimap	0.7.3	MIT	NOASSERTION
+parking	2.2.1	Apache-2.0 OR MIT	NOASSERTION
+base64-simd	0.8.0	MIT	NOASSERTION
+brotli-decompressor	6.3.2	BSD-3-Clause OR MIT	NOASSERTION
+aws-smithy-runtime-api	1.22.0	Apache-2.0	NOASSERTION
+event-listener	2.5.3	Apache-2.0 OR MIT	NOASSERTION
+hashbrown	0.14.5	MIT OR Apache-2.0	NOASSERTION
+uuid	1.29.3	Apache-2.0 OR MIT	NOASSERTION
+zstd	0.14.4	BSD-3-Clause	NOASSERTION
+litemap	0.8.3	Unicode-3.0	NOASSERTION
+lexical-parse-integer	1.0.6	MIT OR Apache-2.0	NOASSERTION
+flate2	1.1.11	MIT OR Apache-2.0	NOASSERTION
+digest	0.11.3	MIT OR Apache-2.0	NOASSERTION
+alloc-no-stdlib	3.0.0	BSD-3-Clause	NOASSERTION
+cee-scape	0.2.0	MIT OR Apache-2.0	NOASSERTION
+tokio-util	0.7.20	MIT	NOASSERTION
+icu_normalizer_data	2.4.0	Unicode-3.0	NOASSERTION
+futures-lite	1.13.0	Apache-2.0 OR MIT	NOASSERTION
+serde	1.0.229	MIT OR Apache-2.0	NOASSERTION
+quick-xml	0.41.0	MIT	NOASSERTION
+fastrand	2.5.0	Apache-2.0 OR MIT	NOASSERTION
+sync_wrapper	1.0.2	Apache-2.0	NOASSERTION
+unicode-segmentation	1.13.3	MIT OR Apache-2.0	NOASSERTION
+rand_core	0.10.1	MIT OR Apache-2.0	NOASSERTION
+futures-core	0.3.34	MIT OR Apache-2.0	NOASSERTION
+convert_case	0.11.0	MIT	NOASSERTION
+bytes	1.12.2	MIT	NOASSERTION
+lz4_flex	0.14.2	MIT	NOASSERTION
+arrow-select	60.1.0	Apache-2.0	NOASSERTION
+num-integer	0.1.47	MIT OR Apache-2.0	NOASSERTION
+eyre	0.6.14	MIT OR Apache-2.0	NOASSERTION
+aws-runtime	1.10.4	Apache-2.0	NOASSERTION
+lock_api	0.4.14	MIT OR Apache-2.0	NOASSERTION
+reqwest	0.13.5	MIT OR Apache-2.0	NOASSERTION
+want	0.3.2	MIT	NOASSERTION
+foldhash	0.1.5	Zlib	NOASSERTION
+zstd-safe	8.3.0	BSD-3-Clause	NOASSERTION
+async-lock	3.5.0	Apache-2.0 OR MIT	NOASSERTION
+base-files	13.8+deb13u8	GPL-2.0-only AND GPL-2.0-or-later AND LicenseRef-verbatim	NOASSERTION
+
+$ PACKAGE='aws-lc-sys'
+jq --arg name "$PACKAGE" '.packages[] |
+  select(.name == $name) |
+  {name, versionInfo, licenseDeclared, licenseConcluded,
+   licenseInfoFromFiles}' image.spdx.json
 {
-  "packages": 273,
-  "files": 125
+  "name": "aws-lc-sys",
+  "versionInfo": "0.47.0",
+  "licenseDeclared": "ISC AND (Apache-2.0 OR ISC) AND Apache-2.0 AND MIT AND BSD-3-Clause AND (Apache-2.0 OR ISC OR MIT) AND (Apache-2.0 OR ISC OR MIT-0)",
+  "licenseConcluded": "NOASSERTION",
+  "licenseInfoFromFiles": null
 }
 
-$ grype sbom:pg-parquet.spdx.json --ignore-states wont-fix -o table | grep -E 'NAME|High|Critical'
+$ grant list image.spdx.json
+ LICENSE              PACKAGES  RISK
+ MIT                       218  Low
+ Apache-2.0                198  Low
+ Unicode-3.0                16  Unknown
+ BSD-3-Clause               11  Low
+ ISC                         7  Low
+ Unlicense                   5  Low
+ BSD-2-Clause                2  Low
+ Zlib                        2  Low
+ BSL-1.0                     1  Low
+ GPL-2.0-only                1  High
+ GPL-2.0-or-later            1  High
+ LicenseRef-verbatim         1  Unknown
+ MIT-0                       1  Low
+ PostgreSQL                  1  Low
 
-NAME             INSTALLED  FIXED IN  TYPE        VULNERABILITY        SEVERITY  EPSS         RISK
-aws-smithy-json  0.61.5     0.62.7    rust-crate  GHSA-8ffr-xgwf-xj56  High      0.8% (56th)  0.6
-lz4_flex         0.11.5     0.11.6    rust-crate  GHSA-vvp9-7p8x-rfvv  High      0.6% (50th)  0.5
-aws-lc-sys       0.31.0     0.38.0    rust-crate  GHSA-65p9-r9h6-22vj  High      N/A          N/A
-aws-lc-sys       0.31.0     0.39.0    rust-crate  GHSA-9f94-5g5w-gf6r  High      N/A          N/A
-aws-lc-sys       0.31.0     0.38.0    rust-crate  GHSA-hfpc-8r3f-gw53  High      N/A          N/A
-aws-lc-sys       0.31.0     0.38.0    rust-crate  GHSA-vw5v-4f2q-w9xf  High      N/A          N/A
-rustls-webpki    0.103.6    0.103.13  rust-crate  GHSA-82j2-j2ch-gfr8  High      N/A          N/A
+$ grant list image.spdx.json MIT
+ NAME                      VERSION  LICENSE                             RISK
+ RustyXML                  0.3.0    MIT, Apache-2.0                     Low
+ ahash                     0.8.12   MIT, Apache-2.0                     Low
+ aho-corasick              1.1.5    Unlicense, MIT                      Low
+ anyhow                    1.0.104  MIT, Apache-2.0                     Low
+ arc-swap                  1.9.5    MIT, Apache-2.0                     Low
+ arrow-array               60.1.0   Apache-2.0, MIT                     Low
+ async-channel             1.9.0    Apache-2.0, MIT                     Low
+ async-lock                3.5.0    Apache-2.0, MIT                     Low
+ atoi                      3.1.1    MIT                                 Low
+ atomic-waker              1.1.2    Apache-2.0, MIT                     Low
+ aws-lc-sys                0.47.0   ISC, Apache-2.0 (+3 more)           Low
+ azure_core                0.21.0   MIT                                 Low
+ azure_storage             0.21.0   MIT                                 Low
+ base64                    0.23.1   MIT, Apache-2.0                     Low
+ base64                    0.22.1   MIT, Apache-2.0                     Low
+ base64                    0.13.1   MIT, Apache-2.0                     Low
+ base64-simd               0.8.0    MIT                                 Low
+ bitflags                  2.13.2   MIT, Apache-2.0                     Low
+ bitvec                    1.1.1    MIT                                 Low
+ block-buffer              0.12.1   MIT, Apache-2.0                     Low
+ brotli                    9.1.3    BSD-3-Clause, MIT                   Low
+ brotli-decompressor       6.3.2    BSD-3-Clause, MIT                   Low
+ byteorder                 1.5.0    Unlicense, MIT                      Low
+ bytes                     1.12.2   MIT                                 Low
+ bytes-utils               0.1.4    Apache-2.0, MIT                     Low
+ cee-scape                 0.2.0    MIT, Apache-2.0                     Low
+ cfg-if                    1.0.5    MIT, Apache-2.0                     Low
+ chacha20                  0.10.2   MIT, Apache-2.0                     Low
+ chrono                    0.4.45   MIT, Apache-2.0                     Low
+ cmov                      0.5.4    Apache-2.0, MIT                     Low
+ concurrent-queue          2.5.0    Apache-2.0, MIT                     Low
+ const-oid                 0.10.3   Apache-2.0, MIT                     Low
+ const-random              0.1.18   MIT, Apache-2.0                     Low
+ convert_case              0.11.0   MIT                                 Low
+ cpufeatures               0.3.1    MIT, Apache-2.0                     Low
+ crc-fast                  1.10.0   MIT, Apache-2.0                     Low
+ crc32fast                 1.5.5    MIT, Apache-2.0                     Low
+ crossbeam-utils           0.8.23   MIT, Apache-2.0                     Low
+ crypto-common             0.1.7    MIT, Apache-2.0                     Low
+ crypto-common             0.2.2    MIT, Apache-2.0                     Low
+ ctutils                   0.4.8    Apache-2.0, MIT                     Low
+ deranged                  0.5.9    MIT, Apache-2.0                     Low
+ digest                    0.10.7   MIT, Apache-2.0                     Low
+ digest                    0.11.3   MIT, Apache-2.0                     Low
+ dlv-list                  0.5.2    MIT, Apache-2.0                     Low
+ dyn-clone                 1.0.20   MIT, Apache-2.0                     Low
+ either                    1.19.0   MIT, Apache-2.0                     Low
+ enum-map                  2.7.3    MIT, Apache-2.0                     Low
+ equivalent                1.0.3    Apache-2.0, MIT                     Low
+ event-listener            5.4.2    Apache-2.0, MIT                     Low
+ event-listener            2.5.3    Apache-2.0, MIT                     Low
+ event-listener-strategy   0.5.4    Apache-2.0, MIT                     Low
+ eyre                      0.6.14   MIT, Apache-2.0                     Low
+ fastrand                  2.5.0    Apache-2.0, MIT                     Low
+ fastrand                  1.9.0    Apache-2.0, MIT                     Low
+ fixedbitset               0.5.9    MIT, Apache-2.0                     Low
+ flate2                    1.1.11   MIT, Apache-2.0                     Low
+ fnv                       1.0.7    Apache-2.0, MIT                     Low
+ form_urlencoded           1.2.3    MIT, Apache-2.0                     Low
+ funty                     2.0.0    MIT                                 Low
+ futures                   0.3.34   MIT, Apache-2.0                     Low
+ futures-channel           0.3.34   MIT, Apache-2.0                     Low
+ futures-core              0.3.34   MIT, Apache-2.0                     Low
+ futures-executor          0.3.34   MIT, Apache-2.0                     Low
+ futures-io                0.3.34   MIT, Apache-2.0                     Low
+ futures-lite              1.13.0   Apache-2.0, MIT                     Low
+ futures-sink              0.3.34   MIT, Apache-2.0                     Low
+ futures-task              0.3.34   MIT, Apache-2.0                     Low
+ futures-util              0.3.34   MIT, Apache-2.0                     Low
+ generic-array             0.14.7   MIT                                 Low
+ geo-traits                0.3.0    MIT, Apache-2.0                     Low
+ geo-types                 0.7.20   MIT, Apache-2.0                     Low
+ getrandom                 0.4.3    MIT, Apache-2.0                     Low
+ getrandom                 0.2.17   MIT, Apache-2.0                     Low
+ getrandom                 0.1.16   MIT, Apache-2.0                     Low
+ getrandom                 0.3.4    MIT, Apache-2.0                     Low
+ glob                      0.3.4    MIT, Apache-2.0                     Low
+ h2                        0.4.20   MIT                                 Low
+ half                      1.8.3    MIT, Apache-2.0                     Low
+ half                      2.7.1    MIT, Apache-2.0                     Low
+ hashbrown                 0.17.1   MIT, Apache-2.0                     Low
+ hashbrown                 0.14.5   MIT, Apache-2.0                     Low
+ hashbrown                 0.15.5   MIT, Apache-2.0                     Low
+ hex                       0.4.3    MIT, Apache-2.0                     Low
+ hmac                      0.13.0   MIT, Apache-2.0                     Low
+ home                      0.5.12   MIT, Apache-2.0                     Low
+ http                      1.5.0    MIT, Apache-2.0                     Low
+ http-body                 1.1.0    MIT                                 Low
+ http-body-util            0.1.5    MIT                                 Low
+ http-types                2.12.0   MIT, Apache-2.0                     Low
+ httparse                  1.10.1   MIT, Apache-2.0                     Low
+ humantime                 2.4.0    MIT, Apache-2.0                     Low
+ hybrid-array              0.4.15   MIT, Apache-2.0                     Low
+ hyper                     1.12.0   MIT                                 Low
+ hyper-rustls              0.27.10  Apache-2.0, ISC (+1 more)           Low
+ hyper-util                0.1.21   MIT                                 Low
+ iana-time-zone            0.1.65   MIT, Apache-2.0                     Low
+ idna                      1.1.0    MIT, Apache-2.0                     Low
+ idna_adapter              1.2.2    Apache-2.0, MIT                     Low
+ indenter                  0.3.4    MIT, Apache-2.0                     Low
+ indexmap                  2.14.2   Apache-2.0, MIT                     Low
+ infer                     0.2.3    MIT                                 Low
+ ipnet                     2.12.2   MIT, Apache-2.0                     Low
+ itertools                 0.15.0   MIT, Apache-2.0                     Low
+ itoa                      1.0.19   MIT, Apache-2.0                     Low
+ lexical-core              1.0.6    MIT, Apache-2.0                     Low
+ lexical-parse-float       1.0.6    MIT, Apache-2.0                     Low
+ lexical-parse-integer     1.0.6    MIT, Apache-2.0                     Low
+ lexical-util              1.0.7    MIT, Apache-2.0                     Low
+ lexical-write-float       1.0.6    MIT, Apache-2.0                     Low
+ lexical-write-integer     1.0.6    MIT, Apache-2.0                     Low
+ libc                      0.2.191  MIT, Apache-2.0                     Low
+ libm                      0.2.16   MIT                                 Low
+ lock_api                  0.4.14   MIT, Apache-2.0                     Low
+ log                       0.4.35   MIT, Apache-2.0                     Low
+ lz4_flex                  0.14.2   MIT                                 Low
+ md-5                      0.11.0   MIT, Apache-2.0                     Low
+ memchr                    2.8.3    Unlicense, MIT                      Low
+ mio                       1.2.5    MIT                                 Low
+ nix                       0.31.4   MIT                                 Low
+ num-bigint                0.5.1    MIT, Apache-2.0                     Low
+ num-complex               0.4.6    MIT, Apache-2.0                     Low
+ num-conv                  0.2.2    MIT, Apache-2.0                     Low
+ num-integer               0.1.47   MIT, Apache-2.0                     Low
+ num-traits                0.2.19   MIT, Apache-2.0                     Low
+ num_enum                  0.7.6    BSD-3-Clause, MIT (+1 more)         Low
+ object_store              0.14.2   MIT, Apache-2.0                     Low
+ once_cell                 1.21.4   MIT, Apache-2.0                     Low
+ openssl-probe             0.2.2    MIT, Apache-2.0                     Low
+ ordered-multimap          0.7.3    MIT                                 Low
+ outref                    0.5.2    MIT                                 Low
+ parking                   2.2.1    Apache-2.0, MIT                     Low
+ parking_lot               0.12.5   MIT, Apache-2.0                     Low
+ parking_lot_core          0.9.12   MIT, Apache-2.0                     Low
+ percent-encoding          2.3.2    MIT, Apache-2.0                     Low
+ petgraph                  0.8.3    MIT, Apache-2.0                     Low
+ pgrx                      0.19.3   MIT                                 Low
+ pgrx-pg-sys               0.19.3   MIT                                 Low
+ pgrx-sql-entity-graph     0.19.3   MIT                                 Low
+ pin-project               1.2.0    Apache-2.0, MIT                     Low
+ pin-project-lite          0.2.18   Apache-2.0, MIT                     Low
+ powerfmt                  0.2.1    MIT, Apache-2.0                     Low
+ ppv-lite86                0.2.21   MIT, Apache-2.0                     Low
+ proc-macro2               1.0.107  MIT, Apache-2.0                     Low
+ quick-xml                 0.41.0   MIT                                 Low
+ quick-xml                 0.31.0   MIT                                 Low
+ quote                     1.0.47   MIT, Apache-2.0                     Low
+ radium                    0.7.0    MIT                                 Low
+ rand                      0.10.4   MIT, Apache-2.0                     Low
+ rand                      0.8.8    MIT, Apache-2.0                     Low
+ rand                      0.7.3    MIT, Apache-2.0                     Low
+ rand_chacha               0.2.2    MIT, Apache-2.0                     Low
+ rand_chacha               0.3.1    MIT, Apache-2.0                     Low
+ rand_core                 0.5.1    MIT, Apache-2.0                     Low
+ rand_core                 0.10.1   MIT, Apache-2.0                     Low
+ rand_core                 0.6.4    MIT, Apache-2.0                     Low
+ regex                     1.13.2   MIT, Apache-2.0                     Low
+ regex-automata            0.4.19   MIT, Apache-2.0                     Low
+ regex-lite                0.1.9    MIT, Apache-2.0                     Low
+ regex-syntax              0.8.12   MIT, Apache-2.0                     Low
+ reqwest                   0.13.5   MIT, Apache-2.0                     Low
+ rust-ini                  0.21.3   MIT                                 Low
+ rustls                    0.23.46  Apache-2.0, ISC (+1 more)           Low
+ rustls-native-certs       0.8.5    Apache-2.0, ISC (+1 more)           Low
+ rustls-pki-types          1.16.0   MIT, Apache-2.0                     Low
+ rustls-platform-verifier  0.7.1    MIT, Apache-2.0                     Low
+ same-file                 1.0.6    Unlicense, MIT                      Low
+ scopeguard                1.2.0    MIT, Apache-2.0                     Low
+ seahash                   4.1.0    MIT                                 Low
+ serde                     1.0.229  MIT, Apache-2.0                     Low
+ serde_cbor                0.11.2   MIT, Apache-2.0                     Low
+ serde_core                1.0.229  MIT, Apache-2.0                     Low
+ serde_json                1.0.154  MIT, Apache-2.0                     Low
+ serde_qs                  0.8.5    MIT, Apache-2.0                     Low
+ serde_urlencoded          0.7.1    MIT, Apache-2.0                     Low
+ sha2                      0.11.1   MIT, Apache-2.0                     Low
+ simdutf8                  0.1.5    MIT, Apache-2.0                     Low
+ slab                      0.4.12   MIT                                 Low
+ smallvec                  1.16.6   MIT, Apache-2.0                     Low
+ socket2                   0.6.5    MIT, Apache-2.0                     Low
+ spin                      0.10.1   MIT                                 Low
+ stable_deref_trait        1.2.1    MIT, Apache-2.0                     Low
+ syn                       2.0.119  MIT, Apache-2.0                     Low
+ tap                       1.0.1    MIT                                 Low
+ thiserror                 2.0.21   MIT, Apache-2.0                     Low
+ thiserror                 1.0.69   MIT, Apache-2.0                     Low
+ time                      0.3.55   MIT, Apache-2.0                     Low
+ time-core                 0.1.9    MIT, Apache-2.0                     Low
+ tokio                     1.54.1   MIT                                 Low
+ tokio-rustls              0.26.6   MIT, Apache-2.0                     Low
+ tokio-util                0.7.20   MIT                                 Low
+ tower                     0.5.3    MIT                                 Low
+ tower-http                0.6.11   MIT                                 Low
+ tower-layer               0.3.3    MIT                                 Low
+ tower-service             0.3.3    MIT                                 Low
+ tracing                   0.1.44   MIT                                 Low
+ tracing-core              0.1.36   MIT                                 Low
+ try-lock                  0.2.5    MIT                                 Low
+ twox-hash                 2.1.5    MIT                                 Low
+ typenum                   1.20.1   MIT, Apache-2.0                     Low
+ unescape                  0.1.0    MIT                                 Low
+ unicode-ident             1.0.27   MIT, Apache-2.0 (+1 more)           Low
+ unicode-segmentation      1.13.3   MIT, Apache-2.0                     Low
+ url                       2.5.9    MIT, Apache-2.0                     Low
+ urlencoding               2.1.3    MIT                                 Low
+ utf8_iter                 1.1.0    Apache-2.0, MIT                     Low
+ utf_types                 1.0.0    Apache-2.0, MIT                     Low
+ uuid                      1.29.3   Apache-2.0, MIT                     Low
+ vsimd                     0.8.0    MIT                                 Low
+ waker-fn                  1.2.0    Apache-2.0, MIT                     Low
+ walkdir                   2.5.0    Unlicense, MIT                      Low
+ want                      0.3.2    MIT                                 Low
+ wkb                       0.9.3    MIT, Apache-2.0                     Low
+ wyz                       0.5.1    MIT                                 Low
+ xmlparser                 0.13.6   MIT, Apache-2.0                     Low
+ zerocopy                  0.8.63   BSD-2-Clause, Apache-2.0 (+1 more)  Low
+ zeroize                   1.9.2    Apache-2.0, MIT                     Low
+ zmij                      1.0.23   MIT                                 Low
 
-$ grant list pg-parquet.spdx.json
+$ PLATFORM=linux/amd64
+NOTICE=licenses/rust/LICENSE
 
- LICENSE                                                           PACKAGES  RISK
- MIT                                                                    211  Low
- Apache-2.0                                                             191  Low
- Unicode-3.0                                                             16  Unknown
- ISC                                                                      9  Low
- BSD-3-Clause                                                             6  Low
- Unlicense                                                                5  Low
- Zlib                                                                     3  Low
- BSD-2-Clause                                                             1  Low
- BSL-1.0                                                                  1  Low
- OpenSSL                                                                  1  Unknown
- PostgreSQL                                                               1  Low
- fd7e4aae7e7b05f217bcf2d02322825c360e66c52c4c2f1b28d784d6297a1c23         1  Unknown
+CONTAINER=$(docker create --platform "$PLATFORM" "$IMAGE" /unused)
+docker cp "$CONTAINER:/$NOTICE" ./original-notice
+docker rm "$CONTAINER"
+c0e0f9920a5bff5fc9bbd51d0d2bb4b16e7f1d7e093289d4dd20c68a00031ef8
 
-$ grant list pg-parquet.spdx.json ISC
+$ EXPECTED=$(jq -r --arg path "$NOTICE" '
+  .files[]? |
+  select((.fileName | sub("^\\./"; "") | sub("^/"; "")) == $path) |
+  .checksums[]? | select(.algorithm == "SHA256") |
+  .checksumValue' image.spdx.json | sort -u)
 
- NAME                 VERSION  LICENSE                    RISK
- aws-lc-rs            1.14.0   ISC, Apache-2.0            Low
- aws-lc-sys           0.31.0   ISC, Apache-2.0 (+1 more)  Low
- hyper-rustls         0.27.7   Apache-2.0, ISC (+1 more)  Low
- ring                 0.17.14  Apache-2.0, ISC            Low
- rustls               0.23.32  Apache-2.0, ISC (+1 more)  Low
- rustls-native-certs  0.8.1    Apache-2.0, ISC (+1 more)  Low
- rustls-pemfile       2.2.0    Apache-2.0, ISC (+1 more)  Low
- rustls-webpki        0.103.6  ISC                        Low
- untrusted            0.9.0    ISC                        Low
+if [ -n "$EXPECTED" ]; then
+  printf '%s  original-notice\n' "$EXPECTED" | sha256sum --check -
+else
+  printf '%s\n' 'No SHA256 checksum recorded for this path.' >&2
+fi
+original-notice: OK
 
-$ grant list pg-parquet.spdx.json ISC --pkg aws-lc-sys
+$ grype db update
+No vulnerability database update available
 
-Name:     aws-lc-sys
-Version:  0.31.0
-Type:     rust-crate
-ID:       rust-crate:aws-lc-sys@0.31.0
-Licenses (3):
+$ grype sbom:image.spdx.json -o table
+NAME  INSTALLED  FIXED IN  TYPE        VULNERABILITY        SEVERITY  EPSS  RISK
+rand  0.7.3      0.8.6     rust-crate  GHSA-cq8v-f236-94qc  Low       N/A   N/A
 
-• ISC
-  OSI Approved: true | Deprecated: false
+$ grype sbom:image.spdx.json -o json > vulnerabilities.json
 
-• Apache-2.0
-  OSI Approved: true | Deprecated: false
+$ export OSV_SCANNER_LOCAL_DB_CACHE_DIRECTORY="$PWD/.cache/osv-local-db"
+for ecosystem in crates.io Debian; do
+  destination="$OSV_SCANNER_LOCAL_DB_CACHE_DIRECTORY/osv-scalibr/$ecosystem"
+  mkdir -p "$destination"
+  curl --fail --location "https://osv-vulnerabilities.storage.googleapis.com/$ecosystem/all.zip" -o "$destination/all.zip"
+done
 
-• OpenSSL
-  ⚠️  OSI Approved: false | Deprecated: false
+$ sha256sum .cache/osv-local-db/osv-scalibr/{crates.io,Debian}/all.zip
+1cc66c90e9d1591dc435b4f809ee1f4aa80332c8d3d4089a202ee953fd2a8d54  .cache/osv-local-db/osv-scalibr/crates.io/all.zip
+4b957a3e0c6d53e2350cd4f217209f9fe156e7fc0097705931828221f8e47b70  .cache/osv-local-db/osv-scalibr/Debian/all.zip
 
-# Grant's package view lists individual licenses. Read the SPDX expression to
-# retain the original AND/OR requirements from cargo-about:
+$ osv-scanner scan source --offline -L image.spdx.json
+Starting filesystem walk for root: /
+Neither CPE, PURL, nor external reference found for package: &{IsUnpackaged:false PackageName:pg_parquet PackageSPDXIdentifier:Cargo-ac332856ec0e2e1a783b33bcb4b65256 PackageVersion:0.6.2 PackageFileName: PackageSupplier:<nil> PackageOriginator:<nil> PackageDownloadLocation:NOASSERTION FilesAnalyzed:false IsFilesAnalyzedTagPresent:true PackageVerificationCode:<nil> PackageChecksums:[] PackageHomePage: PackageSourceInfo: PackageLicenseConcluded:NOASSERTION PackageLicenseInfoFromFiles:[] PackageLicenseDeclared:PostgreSQL PackageLicenseComments: PackageCopyrightText:NOASSERTION PackageSummary: PackageDescription: PackageComment: PackageExternalReferences:[] PackageAttributionTexts:[PostgreSQL License
 
-$ jq -r '.packages[] | select(.name == "aws-lc-sys") | .licenseDeclared' pg-parquet.spdx.json
+Copyright (c) 2024, Crunchy Data Solutions, Inc.
 
-ISC AND (Apache-2.0 OR ISC) AND OpenSSL
+Permission to use, copy, modify, and distribute this software and its
+documentation for any purpose, without fee, and without a written agreement is
+hereby granted, provided that the above copyright notice and this paragraph
+and the following two paragraphs appear in all copies.
+
+IN NO EVENT SHALL CRUNCHY DATA SOLUTIONS, INC. BE LIABLE TO ANY PARTY FOR DIRECT, INDIRECT,
+SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, INCLUDING LOST PROFITS, ARISING
+OUT OF THE USE OF THIS SOFTWARE AND ITS DOCUMENTATION, EVEN IF CRUNCHY DATA SOLUTIONS, INC.
+HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+CRUNCHY DATA SOLUTIONS, INC. SPECIFICALLY DISCLAIMS ANY WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+PARTICULAR PURPOSE. THE SOFTWARE PROVIDED HEREUNDER IS ON AN "AS IS" BASIS,
+AND CRUNCHY DATA SOLUTIONS, INC. HAS NO OBLIGATIONS TO PROVIDE MAINTENANCE, SUPPORT, UPDATES,
+ENHANCEMENTS, OR MODIFICATIONS.
+] PrimaryPackagePurpose: ReleaseDate: BuiltDate: ValidUntilDate: Files:[] Annotations:[] hasFiles:[]}
+Scanned /tmp/sbomrefresh.5xoJ/pg-parquet-capture/image.spdx.json file and found 280 packages
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 27.827394ms elapsed, 27.827458ms wall time
+Loaded crates.io local db from /tmp/sbomrefresh.5xoJ/pg-parquet-capture/.cache/osv-local-db/osv-scalibr/crates.io/all.zip
+Loaded Debian local db from /tmp/sbomrefresh.5xoJ/pg-parquet-capture/.cache/osv-local-db/osv-scalibr/Debian/all.zip
+
+Total 8 packages affected by 9 known vulnerabilities (0 Critical, 2 High, 1 Medium, 0 Low, 6 Unknown) from 1 ecosystem.
+5 vulnerabilities can be fixed.
+
++-------------------------------------+------+-----------+------------+---------+---------------+-----------------+
+| OSV URL                             | CVSS | ECOSYSTEM | PACKAGE    | VERSION | FIXED VERSION | SOURCE          |
++-------------------------------------+------+-----------+------------+---------+---------------+-----------------+
+| https://osv.dev/RUSTSEC-2026-0275   | 6.5  | crates.io | azure_core | 0.21.0  | 0.22.0        | image.spdx.json |
+| https://osv.dev/RUSTSEC-2026-0543   |      | crates.io | chrono     | 0.4.45  | --            | image.spdx.json |
+| https://osv.dev/RUSTSEC-2026-0174   |      | crates.io | http-types | 2.12.0  | --            | image.spdx.json |
+| https://osv.dev/RUSTSEC-2026-0542   |      | crates.io | humantime  | 2.4.0   | --            | image.spdx.json |
+| https://osv.dev/RUSTSEC-2026-0595   |      | crates.io | parquet    | 60.1.0  | 60.2.0        | image.spdx.json |
+| https://osv.dev/RUSTSEC-2026-0194   | 7.5  | crates.io | quick-xml  | 0.31.0  | 0.41.0        | image.spdx.json |
+| https://osv.dev/RUSTSEC-2026-0195   | 7.5  | crates.io | quick-xml  | 0.31.0  | 0.41.0        | image.spdx.json |
+| https://osv.dev/RUSTSEC-2026-0097   |      | crates.io | rand       | 0.7.3   | 0.8.6         | image.spdx.json |
+| https://osv.dev/GHSA-cq8v-f236-94qc |      |           |            |         |               |                 |
+| https://osv.dev/RUSTSEC-2021-0127   |      | crates.io | serde_cbor | 0.11.2  | --            | image.spdx.json |
++-------------------------------------+------+-----------+------------+---------+---------------+-----------------+
+
+$ osv-scanner scan source --offline -L image.spdx.json --format json > osv-results.json

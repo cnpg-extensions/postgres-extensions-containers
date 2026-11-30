@@ -339,7 +339,8 @@ skopeo inspect docker://<image> | jq '.Labels'
 
 Use the [SBOM guide](https://github.com/cnpg-extensions/cnpg-sbom-generator) to verify an extension image,
 extract its platform-specific SPDX, and report vulnerabilities and licenses with
-Grype and Grant. See the [example report](./examples/sbom-reports.txt) and
+Grype and Grant. See the example reports for [http](./examples/sbom-reports.txt)
+and [pg-parquet](./examples/pg-parquet-sbom-reports.txt), and the
 [generator release workflow](https://github.com/cnpg-extensions/cnpg-sbom-generator/blob/main/.github/workflows/sbom-generator.yml).
 
 ### Verify images
