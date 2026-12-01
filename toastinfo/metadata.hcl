@@ -20,7 +20,7 @@ metadata = {
     bookworm = {
       "18" = {
         // renovate: suite=bookworm-pgdg depName=postgresql-18-toastinfo
-        package = "1.7-1.pgdg12+2"
+        package = "1.7-2.pgdg12+1"
         // toastinfo's SQL extension version is independent of its package version.
         sql     = "1"
       }
@@ -34,7 +34,7 @@ metadata = {
     trixie = {
       "18" = {
         // renovate: suite=trixie-pgdg depName=postgresql-18-toastinfo
-        package = "1.7-1.pgdg13+2"
+        package = "1.7-2.pgdg13+1"
         // toastinfo's SQL extension version is independent of its package version.
         sql     = "1"
       }
