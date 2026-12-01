@@ -26,7 +26,7 @@ metadata = {
       }
       "19" = {
         // renovate: suite=bookworm-pgdg depName=postgresql-19-credcheck
-        package = "6.0-1.pgdg12+2"
+        package = "6.0-2.pgdg12+1"
         // renovate: suite=bookworm-pgdg depName=postgresql-19-credcheck depType=sql
         sql = "6.0.0"
       }
@@ -40,7 +40,7 @@ metadata = {
       }
       "19" = {
         // renovate: suite=trixie-pgdg depName=postgresql-19-credcheck
-        package = "6.0-1.pgdg13+2"
+        package = "6.0-2.pgdg13+1"
         // renovate: suite=trixie-pgdg depName=postgresql-19-credcheck depType=sql
         sql = "6.0.0"
       }
