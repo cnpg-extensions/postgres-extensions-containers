@@ -24,6 +24,12 @@ metadata = {
         // SQL version cannot be updated by Renovate; if it changes, manually update pldebugger/README.md, pldebugger/metadata.hcl, and renovate.json.
         sql     = "1.1"
       }
+      "19" = {
+        // renovate: suite=bookworm-pgdg depName=postgresql-19-pldebugger
+        package = "1:1.11-1.pgdg12+1"
+        // SQL version cannot be updated by Renovate; if it changes, manually update pldebugger/README.md, pldebugger/metadata.hcl, and renovate.json.
+        sql     = "1.2"
+      }
     }
     trixie = {
       "18" = {
@@ -31,6 +37,12 @@ metadata = {
         package = "1:1.10-1.pgdg13+2"
         // SQL version cannot be updated by Renovate; if it changes, manually update pldebugger/README.md, pldebugger/metadata.hcl, and renovate.json.
         sql     = "1.1"
+      }
+      "19" = {
+        // renovate: suite=trixie-pgdg depName=postgresql-19-pldebugger
+        package = "1:1.11-1.pgdg13+1"
+        // SQL version cannot be updated by Renovate; if it changes, manually update pldebugger/README.md, pldebugger/metadata.hcl, and renovate.json.
+        sql     = "1.2"
       }
     }
   }
