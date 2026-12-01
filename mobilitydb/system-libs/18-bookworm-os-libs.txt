@@ -53,7 +53,7 @@ libhdf4-0_4.2.15-5_amd64.deb MD5Sum:485cb03a8340cac0d46cca071df1fc60
 libsz2_1.0.6-1+b1_amd64.deb MD5Sum:6ab72da8580d02d7cb0d8c968fc83c36
 libhdf5-103-1_1.10.8+repack1-1_amd64.deb MD5Sum:99fa047a59160d481d5c8623e66d5b5b
 libx265-199_3.5-2+b1_amd64.deb MD5Sum:e34942e4ea1c8063121bb734849b2cc0
-libheif1_1.15.1-1+deb12u1_amd64.deb MD5Sum:548fef31d81accc00bc48be783a6820c
+libheif1_1.15.1-1+deb12u2_amd64.deb
 libjson-c5_0.16-2_amd64.deb MD5Sum:f2f6ecf1d26a6e0716cc2cda7a542e52
 libhwy1_1.0.3-3+deb12u1_amd64.deb MD5Sum:c60a8b73f729100d6002c39bddf003fe
 liblcms2-2_2.14-2+deb12u1_amd64.deb MD5Sum:4a701d009079104e62992b219cee5f6e
