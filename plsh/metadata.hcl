@@ -20,7 +20,7 @@ metadata = {
     bookworm = {
       "18" = {
         // renovate: suite=bookworm-pgdg depName=postgresql-18-plsh
-        package = "1.20220917-4.pgdg12+3"
+        package = "1.20220917-5.pgdg12+1"
         // SQL catalog version is read from the packaged control file; review separately from package updates.
         sql = "2"
       }
@@ -34,7 +34,7 @@ metadata = {
     trixie = {
       "18" = {
         // renovate: suite=trixie-pgdg depName=postgresql-18-plsh
-        package = "1.20220917-4.pgdg13+3"
+        package = "1.20220917-5.pgdg13+1"
         // SQL catalog version is read from the packaged control file; review separately from package updates.
         sql = "2"
       }
