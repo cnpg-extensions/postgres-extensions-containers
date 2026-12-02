@@ -22,7 +22,7 @@ metadata = {
         // renovate: suite=bookworm-pgdg depName=postgresql-18-pldebugger
         package = "1:1.11-1.pgdg12+1"
         // SQL version cannot be updated by Renovate; if it changes, manually update pldebugger/README.md, pldebugger/metadata.hcl, and renovate.json.
-        sql     = "1.1"
+        sql     = "1.2"
       }
       "19" = {
         // renovate: suite=bookworm-pgdg depName=postgresql-19-pldebugger
@@ -36,7 +36,7 @@ metadata = {
         // renovate: suite=trixie-pgdg depName=postgresql-18-pldebugger
         package = "1:1.11-1.pgdg13+1"
         // SQL version cannot be updated by Renovate; if it changes, manually update pldebugger/README.md, pldebugger/metadata.hcl, and renovate.json.
-        sql     = "1.1"
+        sql     = "1.2"
       }
       "19" = {
         // renovate: suite=trixie-pgdg depName=postgresql-19-pldebugger
