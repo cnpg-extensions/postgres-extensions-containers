@@ -24,7 +24,7 @@ metadata = {
       }
       "19" = {
         // renovate: suite=bookworm-pgdg depName=postgresql-19-pgextwlist
-        package = "1.20-1.pgdg12+3"
+        package = "1.20-2.pgdg12+1"
       }
     }
     trixie = {
@@ -34,7 +34,7 @@ metadata = {
       }
       "19" = {
         // renovate: suite=trixie-pgdg depName=postgresql-19-pgextwlist
-        package = "1.20-1.pgdg13+3"
+        package = "1.20-2.pgdg13+1"
       }
     }
   }
