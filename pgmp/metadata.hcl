@@ -28,7 +28,7 @@ metadata = {
       }
       "19" = {
         // renovate: suite=bookworm-pgdg depName=postgresql-19-pgmp
-        package = "1.0.6-1.pgdg12+2"
+        package = "1.0.6-2.pgdg12+1"
         // SQL version is independent of the package version; inspect control files before merging.
         sql     = "1.1"
       }
@@ -42,7 +42,7 @@ metadata = {
       }
       "19" = {
         // renovate: suite=trixie-pgdg depName=postgresql-19-pgmp
-        package = "1.0.6-1.pgdg13+2"
+        package = "1.0.6-2.pgdg13+1"
         // SQL version is independent of the package version; inspect control files before merging.
         sql     = "1.1"
       }
