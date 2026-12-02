@@ -24,12 +24,24 @@ metadata = {
         // renovate: suite=bookworm-pgdg depName=postgresql-18-pointcloud extractVersion=^(?<version>\d+\.\d+\.\d+)
         sql     = "1.2.5"
       }
+      "19" = {
+        // renovate: suite=bookworm-pgdg depName=postgresql-19-pointcloud
+        package = "1.2.5-5.pgdg12+1"
+        // renovate: suite=bookworm-pgdg depName=postgresql-19-pointcloud extractVersion=^(?<version>\d+\.\d+\.\d+)
+        sql     = "1.2.5"
+      }
     }
     trixie = {
       "18" = {
         // renovate: suite=trixie-pgdg depName=postgresql-18-pointcloud
         package = "1.2.5-5.pgdg13+1"
         // renovate: suite=trixie-pgdg depName=postgresql-18-pointcloud extractVersion=^(?<version>\d+\.\d+\.\d+)
+        sql     = "1.2.5"
+      }
+      "19" = {
+        // renovate: suite=trixie-pgdg depName=postgresql-19-pointcloud
+        package = "1.2.5-5.pgdg13+1"
+        // renovate: suite=trixie-pgdg depName=postgresql-19-pointcloud extractVersion=^(?<version>\d+\.\d+\.\d+)
         sql     = "1.2.5"
       }
     }

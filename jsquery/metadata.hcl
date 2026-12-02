@@ -24,10 +24,22 @@ metadata = {
         // SQL version does not track the Debian package version; review it against the package control file on upgrades.
         sql     = "1.1"
       }
+      "19" = {
+        // renovate: suite=bookworm-pgdg depName=postgresql-19-jsquery
+        package = "1.2-4.pgdg12+1"
+        // SQL version does not track the Debian package version; review it against the package control file on upgrades.
+        sql     = "1.1"
+      }
     }
     trixie = {
       "18" = {
         // renovate: suite=trixie-pgdg depName=postgresql-18-jsquery
+        package = "1.2-4.pgdg13+1"
+        // SQL version does not track the Debian package version; review it against the package control file on upgrades.
+        sql     = "1.1"
+      }
+      "19" = {
+        // renovate: suite=trixie-pgdg depName=postgresql-19-jsquery
         package = "1.2-4.pgdg13+1"
         // SQL version does not track the Debian package version; review it against the package control file on upgrades.
         sql     = "1.1"

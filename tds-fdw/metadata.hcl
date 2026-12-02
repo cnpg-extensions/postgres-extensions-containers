@@ -24,12 +24,24 @@ metadata = {
         // renovate: suite=bookworm-pgdg depName=postgresql-18-tds-fdw extractVersion=^(?<version>\d+\.\d+\.\d+)
         sql     = "2.0.5"
       }
+      "19" = {
+        // renovate: suite=bookworm-pgdg depName=postgresql-19-tds-fdw
+        package = "2.0.5-3.pgdg12+1"
+        // renovate: suite=bookworm-pgdg depName=postgresql-19-tds-fdw extractVersion=^(?<version>\d+\.\d+\.\d+)
+        sql     = "2.0.5"
+      }
     }
     trixie = {
       "18" = {
         // renovate: suite=trixie-pgdg depName=postgresql-18-tds-fdw
         package = "2.0.5-3.pgdg13+1"
         // renovate: suite=trixie-pgdg depName=postgresql-18-tds-fdw extractVersion=^(?<version>\d+\.\d+\.\d+)
+        sql     = "2.0.5"
+      }
+      "19" = {
+        // renovate: suite=trixie-pgdg depName=postgresql-19-tds-fdw
+        package = "2.0.5-3.pgdg13+1"
+        // renovate: suite=trixie-pgdg depName=postgresql-19-tds-fdw extractVersion=^(?<version>\d+\.\d+\.\d+)
         sql     = "2.0.5"
       }
     }
