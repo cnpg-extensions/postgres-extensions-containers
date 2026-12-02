@@ -26,7 +26,7 @@ metadata = {
       }
       "19" = {
         // renovate: suite=bookworm-pgdg depName=postgresql-19-pgpcre
-        package = "0.20190509-9.pgdg12+2"
+        package = "0.20190509-10.pgdg12+1"
         // The PGDG release version is date-based and independent of the fixed SQL catalog version.
         sql     = "1"
       }
@@ -40,7 +40,7 @@ metadata = {
       }
       "19" = {
         // renovate: suite=trixie-pgdg depName=postgresql-19-pgpcre
-        package = "0.20190509-9.pgdg13+2"
+        package = "0.20190509-10.pgdg13+1"
         // The PGDG release version is date-based and independent of the fixed SQL catalog version.
         sql     = "1"
       }
