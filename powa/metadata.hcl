@@ -26,7 +26,7 @@ metadata = {
       }
       "19" = {
         // renovate: suite=bookworm-pgdg depName=postgresql-19-powa
-        package = "5.3.0-1.pgdg12+3"
+        package = "5.3.0-2.pgdg12+1"
         // renovate: suite=bookworm-pgdg depName=postgresql-19-powa extractVersion=^(?<version>\d+\.\d+\.\d+)
         sql     = "5.3.0"
       }
@@ -40,7 +40,7 @@ metadata = {
       }
       "19" = {
         // renovate: suite=trixie-pgdg depName=postgresql-19-powa
-        package = "5.3.0-1.pgdg13+3"
+        package = "5.3.0-2.pgdg13+1"
         // renovate: suite=trixie-pgdg depName=postgresql-19-powa extractVersion=^(?<version>\d+\.\d+\.\d+)
         sql     = "5.3.0"
       }
