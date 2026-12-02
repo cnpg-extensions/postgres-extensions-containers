@@ -26,7 +26,7 @@ metadata = {
       }
       "19" = {
         // renovate: suite=bookworm-pgdg depName=postgresql-19-preprepare
-        package = "0.9-10.pgdg12+2"
+        package = "0.10-1.pgdg12+1"
         // SQL catalog version is read from the packaged control file; review separately from package updates.
         sql = "0.4"
       }
@@ -40,7 +40,7 @@ metadata = {
       }
       "19" = {
         // renovate: suite=trixie-pgdg depName=postgresql-19-preprepare
-        package = "0.9-10.pgdg13+2"
+        package = "0.10-1.pgdg13+1"
         // SQL catalog version is read from the packaged control file; review separately from package updates.
         sql = "0.4"
       }
