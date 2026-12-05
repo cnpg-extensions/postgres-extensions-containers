@@ -79,8 +79,8 @@ def install_archive_tool(name, url):
 # only cargo-pgrx is built from source, at the exact version from the extension's
 # Cargo.lock and with its own dependencies locked by cargo install --locked.
 #
-# JWT v0.5.0 and Anonymizer 3.3.2 correct stale root-package lock versions in their
-# Dockerfiles, guarded by exact original/effective checksums. Any upstream lock
+# JWT v0.5.0 corrects a stale root-package lock version in its
+# Dockerfile, guarded by exact original/effective checksums. Any upstream lock
 # change requires review or removal of the correction. Record both lock hashes;
 # the legacy patches field remains empty for schema compatibility. These inputs
 # are generated from upstream Cargo.lock, not a second committed tool lock.
