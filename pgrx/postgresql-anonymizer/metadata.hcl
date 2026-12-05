@@ -21,25 +21,25 @@ metadata = {
     bookworm = {
       "18" = {
         # renovate: datasource=gitlab-tags depName=dalibo/postgresql_anonymizer versioning=semver
-        package = "3.3.2"
-        sql     = "3.3.2"
+        package = "3.4.0"
+        sql     = "3.4.0"
       }
       "19" = {
         # renovate: datasource=gitlab-tags depName=dalibo/postgresql_anonymizer versioning=semver
-        package = "3.3.2"
-        sql     = "3.3.2"
+        package = "3.4.0"
+        sql     = "3.4.0"
       }
     }
     trixie = {
       "18" = {
         # renovate: datasource=gitlab-tags depName=dalibo/postgresql_anonymizer versioning=semver
-        package = "3.3.2"
-        sql     = "3.3.2"
+        package = "3.4.0"
+        sql     = "3.4.0"
       }
       "19" = {
         # renovate: datasource=gitlab-tags depName=dalibo/postgresql_anonymizer versioning=semver
-        package = "3.3.2"
-        sql     = "3.3.2"
+        package = "3.4.0"
+        sql     = "3.4.0"
       }
     }
   }
