@@ -22,15 +22,15 @@ metadata = {
     bookworm = {
       "18" = {
         # renovate: datasource=github-tags depName=paradedb/paradedb versioning=semver
-        package = "v0.27.1"
-        sql     = "0.27.1"
+        package = "v0.28.0"
+        sql     = "0.28.0"
       }
     }
     trixie = {
       "18" = {
         # renovate: datasource=github-tags depName=paradedb/paradedb versioning=semver
-        package = "v0.27.1"
-        sql     = "0.27.1"
+        package = "v0.28.0"
+        sql     = "0.28.0"
       }
     }
   }
