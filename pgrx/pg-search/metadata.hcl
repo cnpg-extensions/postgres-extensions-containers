@@ -14,7 +14,7 @@ metadata = {
   bin_path                 = []
   env                      = {}
   auto_update_os_libs      = false
-  # Resolve the dependency image from the cluster catalog; missing entries fail E2E.
+  # Exercise compatibility with pgvector in the shared runtime tests.
   required_extensions      = ["pgvector"]
   create_extension         = true
 
@@ -25,9 +25,19 @@ metadata = {
         package = "v0.28.0"
         sql     = "0.28.0"
       }
+      "19" = {
+        # renovate: datasource=github-tags depName=paradedb/paradedb versioning=semver
+        package = "v0.28.0"
+        sql     = "0.28.0"
+      }
     }
     trixie = {
       "18" = {
+        # renovate: datasource=github-tags depName=paradedb/paradedb versioning=semver
+        package = "v0.28.0"
+        sql     = "0.28.0"
+      }
+      "19" = {
         # renovate: datasource=github-tags depName=paradedb/paradedb versioning=semver
         package = "v0.28.0"
         sql     = "0.28.0"

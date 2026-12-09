@@ -22,14 +22,14 @@ For more information, see the [upstream documentation](https://github.com/parade
 
 ## Dependencies and conflicts
 
-Requires `vector` in the same database.
+For vector search, store embeddings in
+`pdb.vector(N)` columns and create indexes with `USING paradedb`.
 
 ### 1. Add the pg-search extension image to your Cluster
 
 Follow the [quick start](../../README.md#quick-start) to set up extension-update email alerts
 first, then use the CronJob to install and refresh the catalog.
 
-Include both the `pgvector` and `pg-search` extension images in your Cluster.
 This extension requires `pg_search` in `shared_preload_libraries`, as shown
 below.
 
@@ -45,14 +45,12 @@ spec:
     shared_preload_libraries:
     - pg_search
     extensions:
-    - name: pgvector
     - name: pg-search
 ```
 
 ### 2. Enable the extension in a database
 
 ```sql
-CREATE EXTENSION IF NOT EXISTS vector;
 CREATE EXTENSION pg_search;
 ```
 
