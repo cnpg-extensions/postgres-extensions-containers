@@ -20,9 +20,9 @@ metadata = {
     bookworm = {
       "18" = {
         // renovate: suite=bookworm-pgdg depName=postgresql-18-plpgsql-check
-        package = "2.11.1-1.pgdg12+1"
+        package = "2.12.1-1.pgdg12+1"
         // renovate: suite=bookworm-pgdg depName=postgresql-18-plpgsql-check extractVersion=^(?<version>\d+\.\d+)
-        sql     = "2.11"
+        sql     = "2.12"
       }
       "19" = {
         // renovate: suite=bookworm-pgdg depName=postgresql-19-plpgsql-check
@@ -34,9 +34,9 @@ metadata = {
     trixie = {
       "18" = {
         // renovate: suite=trixie-pgdg depName=postgresql-18-plpgsql-check
-        package = "2.11.1-1.pgdg13+1"
+        package = "2.12.1-1.pgdg13+1"
         // renovate: suite=trixie-pgdg depName=postgresql-18-plpgsql-check extractVersion=^(?<version>\d+\.\d+)
-        sql     = "2.11"
+        sql     = "2.12"
       }
       "19" = {
         // renovate: suite=trixie-pgdg depName=postgresql-19-plpgsql-check
