@@ -36,7 +36,7 @@ See the [CNPG requirements](https://cloudnative-pg.io/docs/1.30/imagevolume_exte
 
 ### 1. Set up extension-update alerts first
 
-**Set up email alerts or your preferred notification channel before installing the catalog.** With
+**Set up and test email alerts or your preferred notification channel before installing the catalog.** With
 [CNPG metrics scraped by Prometheus](https://cloudnative-pg.io/docs/1.30/monitoring/),
 send an alert when this query returns a value above zero for an extension:
 
@@ -148,6 +148,11 @@ The [CNPG Extensions catalog](https://github.com/cnpg-extensions/artifacts/tree/
 is a drop-in replacement for upstream `postgresql-minimal-trixie`, with additional
 extensions. See [CNPG's catalog documentation](https://cloudnative-pg.io/docs/1.30/image_catalog/#installation-and-usage)
 and the [extension READMEs](#supported-extensions) for usage.
+
+New extension versions are automatically detected and rebuilt. The catalog
+references signed containers built by CloudNativePG directly, so it picks up
+upstream container updates, including core PostgreSQL patches, without rebuilding
+those containers.
 
 [Catalog refreshes](.github/workflows/update-catalogs.yml) are scheduled daily at
 **10:00 UTC** and also triggered after successful extension builds on `main`, so
