@@ -253,11 +253,17 @@ workflow on proposing and submitting a new extension.
 ### Automated Dependency Updates
 
 Renovate automatically merges eligible minor, patch, and digest updates once
-required checks pass. Major updates and packages without a verified SQL version
-mapping require manual review. Packages containing independently versioned SQL
-extensions also require manual review. The Automerge gate checks extension
-updates for prerelease version markers, with an exception for AGE's release
-naming.
+required checks pass. The SQL version can differ from the Debian package version.
+The [shared smoke test](test/check-extension.yaml) checks that the installed SQL
+version matches both the recipe's `sql` value and the control file's
+`default_version`. If the default changes, update the recipe to match before
+merging.
+
+Updates to `pglogical`, `pllua`, and `pltcl` require manual review because the
+shared test checks only the primary extension in each bundle. Major updates and
+[DocumentDB updates](WORKAROUNDS.md#documentdb-planner-schema-permissions)
+also require manual review. The Automerge gate checks extension updates for
+prerelease version markers, with an exception for AGE's release naming.
 
 ### Submission Process
 

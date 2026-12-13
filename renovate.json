@@ -208,29 +208,15 @@
       "pinDigests": true
     },
     {
-      "description": "require SQL version review when no verified package mapping covers all shipped extensions",
+      "description": "Require manual review for bundled SQL extensions outside the shared smoke test",
       "matchPackageNames": [
-        "postgresql-*-jsquery",
-        "postgresql-*-pg-csv",
         "postgresql-*-pglogical",
-        "postgresql-*-pgmp",
-        "postgresql-*-pgpcre",
-        "postgresql-*-pgtt",
-        "postgresql-*-pldebugger",
         "postgresql-*-pllua",
-        "postgresql-*-plsh",
-        "postgresql-*-prefix",
-        "postgresql-*-preprepare",
-        "postgresql-*-rdkit",
-        "postgresql-*-similarity",
-        "postgresql-*-stat-log",
-        "postgresql-*-tablelog",
-        "postgresql-*-toastinfo",
         "postgresql-pltcl-*"
       ],
       "automerge": false,
       "prBodyNotes": [
-        "⚠️ SQL versions in this image cannot all be updated by a verified package-version extraction rule. Before merging, inspect every shipped extension control file and SQL upgrade script, including independently versioned bundled extensions. Update metadata.hcl, README.md and affected test expectations where needed. Do not infer SQL versions from the package version or approve solely because CI passed."
+        "The shared smoke test checks only the primary SQL extension. Before merging, review the control files and upgrade scripts for all bundled extensions. Update metadata, documentation and test expectations as needed."
       ]
     },
     {
