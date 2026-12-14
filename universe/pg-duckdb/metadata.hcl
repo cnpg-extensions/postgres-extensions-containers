@@ -21,25 +21,25 @@ metadata = {
     bookworm = {
       "18" = {
         # renovate: datasource=github-releases depName=duckdb/pg_duckdb versioning=semver
-        package = "v1.2.2"
-        sql     = "1.2.2"
+        package = "v1.2.3"
+        sql     = "1.2.3"
       }
       "19" = {
         # renovate: datasource=github-releases depName=duckdb/pg_duckdb versioning=semver
-        package = "v1.2.2"
-        sql     = "1.2.2"
+        package = "v1.2.3"
+        sql     = "1.2.3"
       }
     }
     trixie = {
       "18" = {
         # renovate: datasource=github-releases depName=duckdb/pg_duckdb versioning=semver
-        package = "v1.2.2"
-        sql     = "1.2.2"
+        package = "v1.2.3"
+        sql     = "1.2.3"
       }
       "19" = {
         # renovate: datasource=github-releases depName=duckdb/pg_duckdb versioning=semver
-        package = "v1.2.2"
-        sql     = "1.2.2"
+        package = "v1.2.3"
+        sql     = "1.2.3"
       }
     }
   }
