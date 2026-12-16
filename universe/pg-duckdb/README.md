@@ -10,6 +10,11 @@ millions of records.
 
 For more information, see the [upstream documentation](https://github.com/duckdb/pg_duckdb).
 
+> [!NOTE]
+> Analytical queries with `pg_duckdb` can consume significant CPU and memory
+> on your PostgreSQL cluster. Consider using [MotherDuck](https://motherduck.com/)
+> to run these workloads separately from your transactional queries.
+
 ## Dependencies and conflicts
 
 Avoid using pg_duckdb and [pg_parquet](../../pgrx/pg-parquet/README.md) in the
