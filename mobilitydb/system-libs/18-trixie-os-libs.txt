@@ -60,7 +60,7 @@ libjson-c5_0.18+ds-1_amd64.deb MD5Sum:2afaa0abf1f11e7f2d5aa1e789148632
 libhwy1t64_1.2.0-2+b2_amd64.deb MD5Sum:177f80e86a547d33588772be06c21e45
 liblcms2-2_2.16-2+deb13u2_amd64.deb MD5Sum:263113687b91aafa4e934fa16d91291b
 libjxl0.11_0.11.2-0.1~deb13u3_amd64.deb MD5Sum:96ab5afc0560d9b59070d42bef75b9f5
-libmariadb3_1%3a11.8.9+ds-0+deb13u1_amd64.deb MD5Sum:0a8af0e12129c9f701f2d9a529cf8696
+libmariadb3_1%3a11.8.10+ds-0+deb13u1_amd64.deb
 libmuparser2v5_2.3.4-1+b1_amd64.deb MD5Sum:d0548b7aeceb3e4a1f27ea4a6dbed848
 libhdf5-hl-310_1.14.5+repack-3_amd64.deb MD5Sum:c8b307b772cb08cea54e85056be5cd09
 libnetcdf22_1%3a4.9.3-1_amd64.deb MD5Sum:9b823d6203627dde68efd86176aa1153
