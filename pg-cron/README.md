@@ -49,6 +49,11 @@ For extensions that normally require superuser privileges, platform teams can us
 [pgextwlist](../pgextwlist/README.md) to allow non-superusers to install an
 administrator-approved selection of extensions.
 
+Alternatively (if `.spec.enableSuperuserAccess` of the cluster is NOT set to `true`) you can connect as a superuser like this
+```console
+kubectl exec -it -n <namespace> <primary-pod> -- psql -U postgres -d app
+```
+
 ### 3. Verify installation
 
 ```sql
